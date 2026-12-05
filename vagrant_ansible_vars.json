@@ -29,8 +29,10 @@
         "load_balancer_listen_ipv4_addr": "vagrant_vm_homelab_ipv4_addr",
         "systemd_networkd_files": [
           {
-            "filename": {
-              "join": ["00-", "homelab_network_interface_name", ".link"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "homelab_network_interface_name", ".link"]
+              }
             },
             "Match": {
               "MACAddress": "vagrant_vm_homelab_mac_addr"
@@ -40,8 +42,10 @@
             }
           },
           {
-            "filename": {
-              "join": ["00-", "homelab_network_interface_name", ".network"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "homelab_network_interface_name", ".network"]
+              }
             },
             "Match": {
               "Name": "homelab_network_interface_name"
@@ -57,8 +61,10 @@
             }
           },
           {
-            "filename": {
-              "join": ["00-", "mgmt_network_interface_name", ".link"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "mgmt_network_interface_name", ".link"]
+              }
             },
             "Match": {
               "MACAddress": "vagrant_vm_mgmt_mac_addr"
@@ -68,8 +74,10 @@
             }
           },
           {
-            "filename": {
-              "join": ["00-", "mgmt_network_interface_name", ".network"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "mgmt_network_interface_name", ".network"]
+              }
             },
             "Match": {
               "Name": "mgmt_network_interface_name"
@@ -82,8 +90,10 @@
             }
           },
           {
-            "filename": {
-              "join": ["00-", "vpn_network_interface_name", ".link"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "vpn_network_interface_name", ".link"]
+              }
             },
             "Match": {
               "MACAddress": "vagrant_vm_vpn_mac_addr"
@@ -93,8 +103,10 @@
             }
           },
           {
-            "filename": {
-              "join": ["00-", "vpn_network_interface_name", ".network"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "vpn_network_interface_name", ".network"]
+              }
             },
             "Match": {
               "Name": "vpn_network_interface_name"
@@ -114,11 +126,13 @@
             }
           },
           {
-            "filename": {
-              "join": ["00-", "wireguard_network_interface_name", ".netdev"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "wireguard_network_interface_name", ".netdev"]
+              },
+              "group": "systemd-network",
+              "mode": "640"
             },
-            "group": "systemd-network",
-            "mode": "640",
             "NetDev": {
               "Name": "wireguard_network_interface_name",
               "Kind": "wireguard"
@@ -170,8 +184,10 @@
             ]
           },
           {
-            "filename": {
-              "join": ["00-", "wireguard_network_interface_name", ".network"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "wireguard_network_interface_name", ".network"]
+              }
             },
             "Match": {
               "Name": "wireguard_network_interface_name"
@@ -227,12 +243,14 @@
       "vagrant_config_refs": {
         "systemd_networkd_files": [
           {
-            "filename": {
-              "join": [
-                "00-",
-                "homelab_network_bridge_interface_name",
-                ".netdev"
-              ]
+            "metadata": {
+              "filename": {
+                "join": [
+                  "00-",
+                  "homelab_network_bridge_interface_name",
+                  ".netdev"
+                ]
+              }
             },
             "NetDev": {
               "Name": "homelab_network_bridge_interface_name",
@@ -241,8 +259,14 @@
             }
           },
           {
-            "filename": {
-              "join": ["00-", "homelab_network_bridge_interface_name", ".link"]
+            "metadata": {
+              "filename": {
+                "join": [
+                  "00-",
+                  "homelab_network_bridge_interface_name",
+                  ".link"
+                ]
+              }
             },
             "Match": {
               "OriginalName": "homelab_network_bridge_interface_name"
@@ -252,12 +276,14 @@
             }
           },
           {
-            "filename": {
-              "join": [
-                "00-",
-                "homelab_network_bridge_interface_name",
-                ".network"
-              ]
+            "metadata": {
+              "filename": {
+                "join": [
+                  "00-",
+                  "homelab_network_bridge_interface_name",
+                  ".network"
+                ]
+              }
             },
             "Match": {
               "Name": "homelab_network_bridge_interface_name"
@@ -270,8 +296,10 @@
             }
           },
           {
-            "filename": {
-              "join": ["00-", "homelab_network_interface_name", ".link"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "homelab_network_interface_name", ".link"]
+              }
             },
             "Match": {
               "MACAddress": "vagrant_vm_homelab_mac_addr"
@@ -281,14 +309,16 @@
             }
           },
           {
-            "filename": {
-              "join": [
-                "00-",
-                "homelab_network_bridge_interface_name",
-                "-",
-                "homelab_network_interface_name",
-                ".network"
-              ]
+            "metadata": {
+              "filename": {
+                "join": [
+                  "00-",
+                  "homelab_network_bridge_interface_name",
+                  "-",
+                  "homelab_network_interface_name",
+                  ".network"
+                ]
+              }
             },
             "Match": {
               "Name": "homelab_network_interface_name"
@@ -298,8 +328,10 @@
             }
           },
           {
-            "filename": {
-              "join": ["01-", "mgmt_network_interface_name", ".link"]
+            "metadata": {
+              "filename": {
+                "join": ["01-", "mgmt_network_interface_name", ".link"]
+              }
             },
             "Match": {
               "MACAddress": "vagrant_vm_mgmt_mac_addr"
@@ -309,8 +341,10 @@
             }
           },
           {
-            "filename": {
-              "join": ["01-", "mgmt_network_interface_name", ".network"]
+            "metadata": {
+              "filename": {
+                "join": ["01-", "mgmt_network_interface_name", ".network"]
+              }
             },
             "Match": {
               "Name": "mgmt_network_interface_name"
@@ -323,8 +357,10 @@
             }
           },
           {
-            "filename": {
-              "join": ["00-", "vpn_network_interface_name", ".link"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "vpn_network_interface_name", ".link"]
+              }
             },
             "Match": {
               "MACAddress": "vagrant_vm_vpn_mac_addr"
@@ -334,8 +370,10 @@
             }
           },
           {
-            "filename": {
-              "join": ["00-", "vpn_network_interface_name", ".network"]
+            "metadata": {
+              "filename": {
+                "join": ["00-", "vpn_network_interface_name", ".network"]
+              }
             },
             "Match": {
               "Name": "vpn_network_interface_name"

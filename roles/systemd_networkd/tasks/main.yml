@@ -49,12 +49,12 @@
 - name: Add the systemd-networkd service files
   ansible.builtin.template:
     src: systemd.syntax.j2
-    dest: /etc/systemd/network/{{ item.filename }}
+    dest: /etc/systemd/network/{{ item.metadata.filename }}
     trim_blocks: true
     lstrip_blocks: true
     owner: root
-    group: "{{ item.group | ansible.builtin.default('root') }}"
-    mode: "{{ item.mode | ansible.builtin.default('644') }}"
+    group: "{{ item.metadata.group | ansible.builtin.default('root') }}"
+    mode: "{{ item.metadata.mode | ansible.builtin.default('644') }}"
   become: true
   notify:
     - Enable and start the systemd-networkd service

@@ -28,12 +28,14 @@ all:
                 - superuser.com
                 - unix.stackexchange.com
               systemd_networkd_files:
-                - filename: 00-{{ hp_compaq_6200_2ua_homelab_network_interface_name }}.link
+                - metadata:
+                    filename: 00-{{ hp_compaq_6200_2ua_homelab_network_interface_name }}.link
                   Match:
                     MACAddress: {{ hp_compaq_6200_2ua_homelab_mac_addr }}
                   Link:
                     Name: {{ hp_compaq_6200_2ua_homelab_network_interface_name }}
-                - filename: 00-{{ hp_compaq_6200_2ua_homelab_network_interface_name }}.network
+                - metadata:
+                    filename: 00-{{ hp_compaq_6200_2ua_homelab_network_interface_name }}.network
                   Match:
                     Name: {{ hp_compaq_6200_2ua_homelab_network_interface_name }}
                   Network:
@@ -41,9 +43,10 @@ all:
                     Gateway: {{ homelab_network_gateway_ipv4_addr }}
                   DHCPv4:
                     UseHostname: false
-                - filename: 00-{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.netdev
-                  group: systemd-network
-                  mode: "640"
+                - metadata:
+                    filename: 00-{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.netdev
+                    group: systemd-network
+                    mode: "640"
                   NetDev:
                     Name: {{ hp_compaq_6200_2ua_wireguard_network_interface_name }}
                     Kind: wireguard
@@ -63,7 +66,8 @@ all:
                     - PublicKey: {{ vpn_network_clients[3].pubkey }}
                       AllowedIPs: 192.168.0.48/32
                       PresharedKeyFile: /etc/systemd/network/{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.psk
-                - filename: 00-{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.network
+                - metadata:
+                    filename: 00-{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.network
                   Match:
                     Name: {{ hp_compaq_6200_2ua_wireguard_network_interface_name }}
                   Network:
@@ -135,29 +139,34 @@ all:
                   hosts:
                     - talos-*(rw,all_squash)
               systemd_networkd_files:
-                - filename: 00-{{ dell_t630_7m0_homelab_network_bridge_interface_name }}.netdev
+                - metadata:
+                    filename: 00-{{ dell_t630_7m0_homelab_network_bridge_interface_name }}.netdev
                   NetDev:
                     Name: {{ dell_t630_7m0_homelab_network_bridge_interface_name }}
                     Kind: bridge
                     MACAddress: none
-                - filename: 00-{{ dell_t630_7m0_homelab_network_bridge_interface_name }}.link
+                - metadata:
+                    filename: 00-{{ dell_t630_7m0_homelab_network_bridge_interface_name }}.link
                   Match:
                     OriginalName: {{ dell_t630_7m0_homelab_network_bridge_interface_name }}
                   Link:
                     MACAddressPolicy: none
-                - filename: 00-{{ dell_t630_7m0_homelab_network_bridge_interface_name }}.network
+                - metadata:
+                    filename: 00-{{ dell_t630_7m0_homelab_network_bridge_interface_name }}.network
                   Match:
                     Name: {{ dell_t630_7m0_homelab_network_bridge_interface_name }}
                   Link:
                     RequiredForOnline: routable
                   Network:
                     DHCP: yes
-                - filename: 00-{{ dell_t630_7m0_homelab_network_interface_name }}.link
+                - metadata:
+                    filename: 00-{{ dell_t630_7m0_homelab_network_interface_name }}.link
                   Match:
                     MACAddress: {{ dell_t630_7m0_homelab_mac_addr }}
                   Link:
                     Name: {{ dell_t630_7m0_homelab_network_interface_name }}
-                - filename: 00-{{ dell_t630_7m0_homelab_network_bridge_interface_name }}-{{ dell_t630_7m0_homelab_network_interface_name }}.network
+                - metadata:
+                    filename: 00-{{ dell_t630_7m0_homelab_network_bridge_interface_name }}-{{ dell_t630_7m0_homelab_network_interface_name }}.network
                   Match:
                     Name: {{ dell_t630_7m0_homelab_network_interface_name }}
                   Network:
