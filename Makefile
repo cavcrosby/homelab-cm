@@ -20,7 +20,8 @@ BITWARDEN_WIREGUARD_KEYS_DIR_PATH = ./playbooks/files
 BITWARDEN_WIREGUARD_KEYS_ITEMID = e566965b-5509-4241-ab05-b30801168db3
 BITWARDEN_WIREGUARD_KEYS = \
 	hp-compaq-6200-2ua.wg0.key\
-	util-server-iy5.wg0.key
+	util-server-iy5.wg0.key\
+	wg.psk
 
 export PROJECT_VAGRANT_CONFIGURATION_FILE = vagrant_ansible_vars.json
 export ANSIBLE_CONFIG = ./ansible.cfg

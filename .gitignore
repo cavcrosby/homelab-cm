@@ -14,6 +14,7 @@ __pycache__/
 /playbooks/vars/k8s_configs.yml
 /playbooks/files/hp-compaq-6200-2ua.wg0.key
 /playbooks/files/util-server-iy5.wg0.key
+/playbooks/files/wg.psk
 /playbooks/files/metal-amd64.iso
 /localhost-k8s-cluster/kubeconfig
 /localhost-k8s-cluster/talosconfig

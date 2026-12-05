@@ -117,6 +117,8 @@
             "filename": {
               "join": ["00-", "wireguard_network_interface_name", ".netdev"]
             },
+            "group": "systemd-network",
+            "mode": "640",
             "NetDev": {
               "Name": "wireguard_network_interface_name",
               "Kind": "wireguard"
@@ -134,15 +136,36 @@
             "WireGuardPeer": [
               {
                 "PublicKey": "${VAGRANT_VPN_CLIENT_1_PUBKEY}",
-                "AllowedIPs": "192.168.4.45/32"
+                "AllowedIPs": "192.168.4.45/32",
+                "PresharedKeyFile": {
+                  "join": [
+                    "/etc/systemd/network/",
+                    "wireguard_network_interface_name",
+                    ".psk"
+                  ]
+                }
               },
               {
                 "PublicKey": "${VAGRANT_VPN_CLIENT_2_PUBKEY}",
-                "AllowedIPs": "192.168.4.46/32"
+                "AllowedIPs": "192.168.4.46/32",
+                "PresharedKeyFile": {
+                  "join": [
+                    "/etc/systemd/network/",
+                    "wireguard_network_interface_name",
+                    ".psk"
+                  ]
+                }
               },
               {
                 "PublicKey": "${VAGRANT_VPN_CLIENT_3_PUBKEY}",
-                "AllowedIPs": "192.168.4.47/32"
+                "AllowedIPs": "192.168.4.47/32",
+                "PresharedKeyFile": {
+                  "join": [
+                    "/etc/systemd/network/",
+                    "wireguard_network_interface_name",
+                    ".psk"
+                  ]
+                }
               }
             ]
           },

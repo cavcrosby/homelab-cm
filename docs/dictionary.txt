@@ -63,6 +63,7 @@ networkmanager
 nfs
 nginx
 pam_access
+pre
 py
 python3
 qemu

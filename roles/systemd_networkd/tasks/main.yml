@@ -53,8 +53,8 @@
     trim_blocks: true
     lstrip_blocks: true
     owner: root
-    group: root
-    mode: "644"
+    group: "{{ item.group | ansible.builtin.default('root') }}"
+    mode: "{{ item.mode | ansible.builtin.default('644') }}"
     force: false
   become: true
   notify:

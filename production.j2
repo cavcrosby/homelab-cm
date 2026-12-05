@@ -42,6 +42,8 @@ all:
                   DHCPv4:
                     UseHostname: false
                 - filename: 00-{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.netdev
+                  group: systemd-network
+                  mode: "640"
                   NetDev:
                     Name: {{ hp_compaq_6200_2ua_wireguard_network_interface_name }}
                     Kind: wireguard
@@ -51,12 +53,16 @@ all:
                   WireGuardPeer:
                     - PublicKey: {{ vpn_network_clients[0].pubkey }}
                       AllowedIPs: 192.168.0.45/32
+                      PresharedKeyFile: /etc/systemd/network/{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.psk
                     - PublicKey: {{ vpn_network_clients[1].pubkey }}
                       AllowedIPs: 192.168.0.46/32
+                      PresharedKeyFile: /etc/systemd/network/{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.psk
                     - PublicKey: {{ vpn_network_clients[2].pubkey }}
                       AllowedIPs: 192.168.0.47/32
+                      PresharedKeyFile: /etc/systemd/network/{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.psk
                     - PublicKey: {{ vpn_network_clients[3].pubkey }}
                       AllowedIPs: 192.168.0.48/32
+                      PresharedKeyFile: /etc/systemd/network/{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.psk
                 - filename: 00-{{ hp_compaq_6200_2ua_wireguard_network_interface_name }}.network
                   Match:
                     Name: {{ hp_compaq_6200_2ua_wireguard_network_interface_name }}

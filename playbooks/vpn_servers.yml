@@ -44,6 +44,16 @@
       become: true
       notify: Restart the WireGuard network interface
 
+    - name: Copy over the WireGuard network interface's pre-shared key
+      ansible.builtin.copy:
+        dest: /etc/systemd/network/{{ wireguard_network_interface_name }}.psk
+        src: wg.psk
+        owner: root
+        group: systemd-network
+        mode: "640"
+      become: true
+      notify: Restart the WireGuard network interface
+
     - name: Create a down-vpn-interface service unit file
       ansible.builtin.template:
         src: down-vpn-interface.service.j2

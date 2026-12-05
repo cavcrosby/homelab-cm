@@ -42,6 +42,8 @@
           wireguard-peer:
             public-key: "{{ wireguard_server_pubkey }}"
             endpoint: "{{ wireguard_endpoint }}"
+            preshared-key: "{{ lookup('ansible.builtin.file', 'wg.psk') }}"
+            preshared-key-flags: 0
             allowed-ips: "{{ vpn_network_subnet }}"
           ipv4:
             method: manual
