@@ -55,7 +55,6 @@
     owner: root
     group: "{{ item.group | ansible.builtin.default('root') }}"
     mode: "{{ item.mode | ansible.builtin.default('644') }}"
-    force: false
   become: true
   notify:
     - Enable and start the systemd-networkd service
