@@ -14,7 +14,7 @@ terraform {
     bucket  = "0d6e4079e367-homelab-cm"
     key     = "public-dns/terraform.tfstate"
     region  = "us-east-1"
-    profile = "main-opentofu"
+    profile = "opentofu"
   }
 
   # renovate: datasource=github-releases packageName=opentofu/opentofu versioning=hashicorp
@@ -23,7 +23,7 @@ terraform {
 
 provider "aws" {
   region  = "us-east-1"
-  profile = "main-opentofu"
+  profile = "opentofu"
 }
 
 resource "aws_iam_user" "ddns" {
