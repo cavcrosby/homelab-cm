@@ -35,10 +35,10 @@ PRODUCTION = production
 STAGING = staging
 PRODUCTION_MAINTENANCE = production-maintenance
 PRODUCTION_LOCALHOST = production-localhost
-PRODUCTION_K8S_APPS = production-k8s-apps
+PRODUCTION_K8S = production-k8s
 STAGING_MAINTENANCE = staging-maintenance
 STAGING_LOCALHOST = staging-localhost
-STAGING_K8S_APPS = staging-k8s-apps
+STAGING_K8S = staging-k8s
 ANSIBLE_SECRETS = ansible-secrets
 EXAMPLES_TEST = examples-test
 LINT = lint
@@ -309,13 +309,13 @@ ${PRODUCTION_LOCALHOST}:
 
 >	${ANSIBLE_PLAYBOOK} ${ANSIBLE_PLAYBOOK_OPTIONS} "./playbooks/localhost.yml"
 
-.PHONY: ${PRODUCTION_K8S_APPS}
-${PRODUCTION_K8S_APPS}: export ANSIBLE_LOG_PATH = \
+.PHONY: ${PRODUCTION_K8S}
+${PRODUCTION_K8S}: export ANSIBLE_LOG_PATH = \
 							./logs/ansible.log.prod-$(shell date "+%Y-%m-%dT%H:%M:%S-$$(${UUIDGEN} | head --bytes 5)")
-${PRODUCTION_K8S_APPS}: ANSIBLE_PLAYBOOK_OPTIONS := --inventory "production"\
+${PRODUCTION_K8S}: ANSIBLE_PLAYBOOK_OPTIONS := --inventory "production"\
 							--tags "${ANSIBLE_TAGS}"\
 							--extra-vars '{"network_configs_path":"network_configs.yml","talosconfig_path":"../prod-k8s-cluster/talosconfig","kubeconfig_path":"../prod-k8s-cluster/kubeconfig","k8s_configs_path":"k8s_configs.yml"}'
-${PRODUCTION_K8S_APPS}:
+${PRODUCTION_K8S}:
 >	${ANSIBLE_PLAYBOOK} ${ANSIBLE_PLAYBOOK_OPTIONS} "./playbooks/k8s.yml"
 
 .PHONY: ${STAGING_MAINTENANCE}
@@ -341,9 +341,9 @@ ${STAGING_LOCALHOST}:
 
 >	${MAKE} USE_LOCALHOST_PLAYBOOK="true" "${STAGING}"
 
-.PHONY: ${STAGING_K8S_APPS}
-${STAGING_K8S_APPS}:
->	${MAKE} USE_K8S_APPS_PLAYBOOK="true" "${STAGING}"
+.PHONY: ${STAGING_K8S}
+${STAGING_K8S}:
+>	${MAKE} USE_K8S_PLAYBOOK="true" "${STAGING}"
 
 .PHONY: ${LINT}
 ${LINT}:

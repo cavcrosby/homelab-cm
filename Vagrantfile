@@ -349,7 +349,7 @@ _EOF_
               enable_dhcp: false
             }.merge(ansible_extra_vars)
           end
-        elsif TRUTHY_VALUES.include? ENV["USE_K8S_APPS_PLAYBOOK"]
+        elsif TRUTHY_VALUES.include? ENV["USE_K8S_PLAYBOOK"]
           FileUtils::mkdir_p("./.vagrant/provisioners/ansible/inventory")
           File.write(
             "./.vagrant/provisioners/ansible/inventory/localhost",
