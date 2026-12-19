@@ -10,9 +10,12 @@ apparmor
 apt's
 apt_inst
 apt_pkg
+apt_repository
 aptsources
 arptables
 authorized_keys
+backport
+backports
 baz
 builtin
 cert
@@ -62,6 +65,7 @@ networkd
 networkmanager
 nfs
 nginx
+openssh
 pam_access
 pre
 py

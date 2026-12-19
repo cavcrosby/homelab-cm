@@ -9,6 +9,59 @@
     pam_access_configs_dir_path: /etc/security/access.d
 
   tasks:
+    - name: Add Debian's backport APT repositories
+      block:
+        - name: Update apt's package index (debian-like)
+          ansible.builtin.apt:
+            update_cache: true
+          become: true
+          when: ansible_os_family | lower == "debian"
+
+        - name:
+            Install the dependencies for the apt_repository module (debian-like)
+          ansible.builtin.apt:
+            name:
+              - gpg
+            state: present
+          become: true
+          when: ansible_os_family | lower == "debian"
+
+        - name:
+            Add the Debian backports (binary) repository into sources list
+            (debian-like)
+          ansible.builtin.apt_repository:
+            repo:
+              deb http://http.us.debian.org/debian {{
+              ansible_distribution_release }}-backports main
+            state: present
+          become: true
+
+        - name:
+            Add the Debian backports (source) repository into sources list
+            (debian-like)
+          ansible.builtin.apt_repository:
+            repo:
+              deb-src http://http.us.debian.org/debian {{
+              ansible_distribution_release }}-backports main
+            state: present
+          become: true
+
+    - name: Update apt's package index (debian-like)
+      ansible.builtin.apt:
+        update_cache: true
+      become: true
+      when: ansible_os_family | lower == "debian"
+
+    - name: Install the backports OpenSSH server (debian-like)
+      ansible.builtin.apt:
+        name:
+          - openssh-server
+        state: latest
+        only_upgrade: true
+        default_release: "{{ ansible_distribution_release }}-backports"
+      become: true
+      when: ansible_os_family | lower == "debian"
+
     - name: Setup systemd-networkd networking
       ansible.builtin.include_role:
         name: systemd_networkd
