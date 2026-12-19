@@ -7,23 +7,23 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 6.18"
+      version = ">= 6.75"
     }
   }
   backend "s3" {
     bucket  = "0d6e4079e367-homelab-cm"
     key     = "public-dns/terraform.tfstate"
     region  = "us-east-1"
-    profile = "opentofu"
+    profile = "cavcrosby"
   }
 
   # renovate: datasource=github-releases packageName=opentofu/opentofu versioning=hashicorp
-  required_version = "~> 1.10.0"
+  required_version = "~> 1.13.2"
 }
 
 provider "aws" {
   region  = "us-east-1"
-  profile = "opentofu"
+  profile = "cavcrosby"
 }
 
 resource "aws_iam_user" "ddns" {

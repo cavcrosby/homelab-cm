@@ -13,11 +13,11 @@ terraform {
     bucket  = "0d6e4079e367-homelab-cm"
     key     = "prod-k8s-cluster/terraform.tfstate"
     region  = "us-east-1"
-    profile = "tfstates"
+    profile = "cavcrosby"
   }
 
   # renovate: datasource=github-releases packageName=opentofu/opentofu versioning=hashicorp
-  required_version = "~> 1.10.0"
+  required_version = "~> 1.13.2"
 }
 
 locals {

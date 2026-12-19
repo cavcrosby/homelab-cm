@@ -99,7 +99,6 @@ repos:
         additional_dependencies:
           - ansible-core ==2.19.3
           - ansible-lint ==25.9.2
-          - boto3-stubs[iam] ==1.40.48
           - boto3-stubs[s3] ==1.40.48
           - pyspellchecker ==0.8.3
           - pytest ==8.4.2
