@@ -2,7 +2,7 @@ terraform {
   required_providers {
     libvirt = {
       source  = "dmacvicar/libvirt"
-      version = ">= 0.8.3"
+      version = ">= 0.9.9"
     }
     talos = {
       source  = "siderolabs/talos"
@@ -28,8 +28,8 @@ locals {
     "${var.libvirt_prefix}${local.network_configs.homelab_network_name}" = {
       is_managed_externally = true
       configs = {
-        addresses = [local.network_configs.homelab_network_subnet]
-        mode      = "nat"
+        ips  = [local.network_configs.homelab_network_subnet]
+        mode = "nat"
       }
       tags = {
         k8s_endpoint_vip    = local.network_configs.homelab_network_k8s_endpoint_vip
@@ -40,8 +40,8 @@ locals {
     "${var.libvirt_prefix}localhost-k8s-cluster" = {
       is_managed_externally = false
       configs = {
-        addresses = ["192.168.2.0/24"]
-        mode      = "none"
+        ips  = ["192.168.2.0/24"]
+        mode = "none"
       }
       tags = {
         is_k8s_network      = true
@@ -51,8 +51,8 @@ locals {
     "${var.libvirt_prefix}${local.network_configs.mgmt_network_name}" = {
       is_managed_externally = true
       configs = {
-        addresses = []
-        mode      = "nat"
+        ips  = []
+        mode = "nat"
       }
       tags = {
         is_k8s_network      = false
@@ -63,8 +63,8 @@ locals {
     "${var.libvirt_prefix}${local.network_configs.vpn_network_name}" = {
       is_managed_externally = true
       configs = {
-        addresses = []
-        mode      = "none"
+        ips  = []
+        mode = "none"
       }
       tags = {
         is_k8s_network      = false
@@ -86,11 +86,11 @@ locals {
   domains = {
     for index in range(local.k8s_controlplane_count + local.k8s_worker_count) :
     index => {
-      type   = index < local.k8s_controlplane_count ? "controlplane" : "worker"
-      name   = "${var.libvirt_prefix}talos-${index < local.k8s_controlplane_count ? "controlplane" : "worker"}-${random_string.domains_suffixes[index].result}"
-      vcpu   = index < local.k8s_controlplane_count ? 2 : 1
-      memory = index < local.k8s_controlplane_count ? 2048 : 1024
-      size   = local.one_gib * 10
+      type     = index < local.k8s_controlplane_count ? "controlplane" : "worker"
+      name     = "${var.libvirt_prefix}talos-${index < local.k8s_controlplane_count ? "controlplane" : "worker"}-${random_string.domains_suffixes[index].result}"
+      vcpu     = index < local.k8s_controlplane_count ? 2 : 1
+      memory   = index < local.k8s_controlplane_count ? 2048 : 2048
+      capacity = local.one_gib * 10
     }
   }
 }
@@ -100,9 +100,26 @@ resource "libvirt_network" "managed_networks" {
     for network_name, network_attrs in local.networks : network_name => network_attrs
     if !network_attrs.is_managed_externally
   }
-  name      = each.key
-  addresses = each.value.configs.addresses
-  mode      = each.value.configs.mode
+  name = each.key
+  ips = [
+    for ip in each.value.configs.ips :
+    {
+      family  = "ipv4"
+      address = split("/", ip)[0]
+      prefix  = split("/", ip)[1]
+      dhcp = {
+        ranges = [
+          {
+            start = cidrhost(ip, 2)  # first host after gateway
+            end   = cidrhost(ip, -2) # last host before broadcast
+          },
+        ]
+      }
+    }
+  ]
+  forward = {
+    mode = each.value.configs.mode
+  }
 }
 
 module "libvirt_domains" {
@@ -111,7 +128,7 @@ module "libvirt_domains" {
   name     = each.value.name
   vcpu     = each.value.vcpu
   memory   = each.value.memory
-  size     = each.value.size
+  capacity = each.value.capacity
   iso_path = "/var/lib/libvirt/images/metal-amd64.iso"
   networks = {
     for network_name, network_attrs in local.networks :
@@ -135,7 +152,6 @@ locals {
             mac          = network_interface.mac
             addresses = [
               for address in network_interface.addresses : address
-              if !startswith(address, "169.254.") && !startswith(address, "fe80::")
             ]
           },
           local.networks[network_interface.network_name].tags
@@ -150,12 +166,12 @@ module "talos_machine_bootstrap" {
   k8s_cluster_name = "homelab-staging"
   k8s_base_domain  = local.network_configs.homelab_network_domain
   k8s_network_subnet = [
-    for network in local.networks : network.configs.addresses[0]
+    for network in local.networks : network.configs.ips[0]
     if network.tags.is_k8s_network
   ][0]
 
   k8s_nodeport_addrs = join(",", [
-    for network in local.networks : network.configs.addresses[0]
+    for network in local.networks : network.configs.ips[0]
     if network.tags.is_nodeport_network
   ])
 

@@ -25,8 +25,8 @@ variable "autostart" {
   default     = false
 }
 
-variable "size" {
-  description = "The volume size for the domain."
+variable "capacity" {
+  description = "The volume capacity for the domain."
   type        = number
 }
 
@@ -39,8 +39,11 @@ variable "networks" {
   description = "The networks the domain will be attached to."
   type = map(
     object({
-      mode                  = string
-      bridge_interface_name = optional(string, "")
+      mode = string
+      bridge = optional(object({
+        name         = string
+        network_name = string
+      }))
     })
   )
 
@@ -59,11 +62,12 @@ variable "networks" {
 
   validation {
     condition = alltrue([
-      for network in var.networks : network.bridge_interface_name != ""
+      for network in var.networks :
+      network.bridge.name != "" && network.bridge.network_name != ""
       if network.mode == "bridge"
     ])
     error_message = format(
-      "Each network's `bridge_interface_name` attribute should be non-empty when the network's `mode` attribute is set to bridge. var.networks => %v",
+      "Each network's `bridge` attribute should be non-empty when the network's `mode` attribute is set to bridge. var.networks => %v",
       var.networks,
     )
   }

@@ -2,11 +2,7 @@ terraform {
   required_providers {
     libvirt = {
       source  = "dmacvicar/libvirt"
-      version = ">= 0.8.3"
-    }
-    talos = {
-      source  = "siderolabs/talos"
-      version = ">= 0.9.0"
+      version = ">= 0.9.9"
     }
   }
 
@@ -22,8 +18,8 @@ locals {
     (local.network_configs.homelab_network_name) = {
       is_managed_externally = true
       configs = {
-        addresses = [local.network_configs.homelab_network_subnet]
-        mode      = "bridge"
+        ips  = [local.network_configs.homelab_network_subnet]
+        mode = "bridge"
       }
       tags = {
         bridge_interface_name = local.network_configs.libvirt_server_ot8_homelab_network_bridge_interface_name
@@ -32,8 +28,8 @@ locals {
     staging-k8s-cluster = {
       is_managed_externally = false
       configs = {
-        addresses = ["192.168.2.0/24"]
-        mode      = "none"
+        ips  = ["192.168.2.0/24"]
+        mode = "none"
       }
       tags = {
         bridge_interface_name = ""
@@ -43,7 +39,7 @@ locals {
 }
 
 provider "libvirt" {
-  uri = "qemu+ssh://libvirt@${local.network_configs.libvirt_server_ot8_homelab_ipv4_addr}/system?no_verify=1"
+  uri = "qemu+sshcmd://libvirt@${local.network_configs.libvirt_server_ot8_homelab_ipv4_addr}/system?no_verify=1"
 }
 
 resource "random_string" "domains_suffixes" {
@@ -58,11 +54,11 @@ locals {
   domains = {
     for index in range(local.k8s_controlplane_count + local.k8s_worker_count) :
     index => {
-      type   = index < local.k8s_controlplane_count ? "controlplane" : "worker"
-      name   = "talos-${index < local.k8s_controlplane_count ? "controlplane" : "worker"}-${random_string.domains_suffixes[index].result}"
-      vcpu   = 1
-      memory = 1024
-      size   = local.one_gib * 10
+      type     = index < local.k8s_controlplane_count ? "controlplane" : "worker"
+      name     = "talos-${index < local.k8s_controlplane_count ? "controlplane" : "worker"}-${random_string.domains_suffixes[index].result}"
+      vcpu     = 1
+      memory   = 1024
+      capacity = local.one_gib * 10
     }
   }
 }
@@ -73,9 +69,25 @@ resource "libvirt_network" "managed_networks" {
     if !network_attrs.is_managed_externally
   }
   name      = each.key
-  addresses = each.value.configs.addresses
-  mode      = each.value.configs.mode
   autostart = true
+  ips = [
+    for ips in each.value.configs.ips :
+    {
+      address = split("/", ips)[0]
+      prefix  = split("/", ips)[1]
+      dhcp = {
+        ranges = [
+          {
+            start = cidrhost(ips, 1)
+            end   = cidrhost(ips, -2)
+          },
+        ]
+      }
+    }
+  ]
+  forward = {
+    mode = each.value.configs.mode
+  }
 }
 
 module "libvirt_domains" {
@@ -84,14 +96,17 @@ module "libvirt_domains" {
   name     = each.value.name
   vcpu     = each.value.vcpu
   memory   = each.value.memory
-  size     = each.value.size
+  capacity = each.value.capacity
   running  = false
   iso_path = "/var/lib/libvirt/images/metal-amd64.iso"
   networks = {
     for network_name, network_attrs in local.networks :
     network_name => {
-      mode                  = network_attrs.configs.mode
-      bridge_interface_name = network_attrs.tags.bridge_interface_name
+      mode = network_attrs.configs.mode
+      bridge = {
+        name         = network_attrs.tags.bridge_interface_name
+        network_name = network_name
+      }
     }
   }
 }
