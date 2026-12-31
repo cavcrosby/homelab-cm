@@ -3,17 +3,16 @@ GEM
   specs:
     builder (3.3.0)
     diffy (3.4.4)
-    excon (1.3.0)
-      logger
-    fog-core (2.6.0)
+    excon (1.25.0)
+    fog-core (2.7.0)
       builder
-      excon (~> 1.0)
+      excon (~> 1.10)
       formatador (>= 0.2, < 2.0)
       mime-types
-    fog-json (1.2.0)
+    fog-json (1.5.0)
       fog-core
-      multi_json (~> 1.10)
-    fog-libvirt (0.13.2)
+      json (>= 2.19, < 4)
+    fog-libvirt (0.16.0)
       fog-core (>= 1.27.4)
       fog-json
       fog-xml (~> 0.1.1)
@@ -22,23 +21,36 @@ GEM
     fog-xml (0.1.5)
       fog-core
       nokogiri (>= 1.5.11, < 2.0.0)
-    formatador (1.2.1)
+    formatador (1.2.3)
       reline
-    io-console (0.8.1)
+    io-console (0.9.6)
     ipaddress (0.8.3)
-    json (2.15.2)
+    json (3.3.2)
     logger (1.7.0)
-    mime-types (3.7.0)
+    mime-types (3.7.1)
       logger
       mime-types-data (~> 3.2025, >= 3.2025.0507)
-    mime-types-data (3.2025.0924)
-    multi_json (1.17.0)
-    nokogiri (1.18.10-x86_64-linux-gnu)
+    mime-types-data (3.2026.1229)
+    nokogiri (1.20.0-aarch64-linux-gnu)
+      racc (~> 1.4)
+    nokogiri (1.20.0-aarch64-linux-musl)
+      racc (~> 1.4)
+    nokogiri (1.20.0-arm-linux-gnu)
+      racc (~> 1.4)
+    nokogiri (1.20.0-arm-linux-musl)
+      racc (~> 1.4)
+    nokogiri (1.20.0-arm64-darwin)
+      racc (~> 1.4)
+    nokogiri (1.20.0-x86_64-darwin)
+      racc (~> 1.4)
+    nokogiri (1.20.0-x86_64-linux-gnu)
+      racc (~> 1.4)
+    nokogiri (1.20.0-x86_64-linux-musl)
       racc (~> 1.4)
     racc (1.8.1)
-    reline (0.6.2)
-      io-console (~> 0.5)
-    rexml (3.4.4)
+    reline (0.8.0)
+      io-console (~> 0.9)
+    rexml (3.5.3)
     ruby-libvirt (0.8.4)
     vagrant-libvirt (0.12.2)
       diffy
@@ -51,11 +63,48 @@ GEM
       rexml
 
 PLATFORMS
-  x86_64-linux
+  aarch64-linux-gnu
+  aarch64-linux-musl
+  arm-linux-gnu
+  arm-linux-musl
+  arm64-darwin
+  x86_64-darwin
+  x86_64-linux-gnu
+  x86_64-linux-musl
 
 DEPENDENCIES
   ipaddress (~> 0.8.3)
   vagrant-libvirt (~> 0.12.0)
 
+CHECKSUMS
+  builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
+  diffy (3.4.4) sha256=79384ab5ca82d0e115b2771f0961e27c164c456074bd2ec46b637ebf7b6e47e3
+  excon (1.25.0) sha256=36632567698c8878f4769883d01644f8eee54e2674fcb43bf8e06742f340b970
+  fog-core (2.7.0) sha256=c2fcff2e2523d6db88c328f63890f8dfbe0802062f568b597d943489b6a25fdb
+  fog-json (1.5.0) sha256=3cab529551e6c7916a310a365ff369d7dd3bf6b64ffe40fbef780c93cc8eb75c
+  fog-libvirt (0.16.0) sha256=2ff13b8cda724f552137f41fba9f3dad7d70075c7010c03d950825d6e604ffa4
+  fog-xml (0.1.5) sha256=52b9fea10701461dd3eaf9d9839702169b418dbbf50426786b9b74fade373bd6
+  formatador (1.2.3) sha256=19fa898133c2c26cdbb5d09f6998c1e137ad9427a046663e55adfe18b950d894
+  io-console (0.9.6) sha256=1df4aee1622ab6666cd0a5ae5ad9ccc77bddd32d6c3a325fa452011ef1e4b9c1
+  ipaddress (0.8.3) sha256=85640c4f9194c26937afc8c78e3074a8e7c97d5d1210358d1440f01034d006f5
+  json (3.3.2) sha256=c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759
+  logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+  mime-types (3.7.1) sha256=9b985a987dc09f3ff2c6ad9ca61a8f4eea7b75ff33c55c101ae7251198590064
+  mime-types-data (3.2026.1229) sha256=204e13d7165c323ffdf34427c9bdc46ff645c3901a7b1d3093353d77b8b3538c
+  nokogiri (1.20.0-aarch64-linux-gnu) sha256=373f9d2e4cae6369758d952cde1b148152d1f154870a8e0ca9e7d642c02dab26
+  nokogiri (1.20.0-aarch64-linux-musl) sha256=938630a907919a08f255e8781bed570ee63cc4bc8facfd2037e432d64d1da411
+  nokogiri (1.20.0-arm-linux-gnu) sha256=a0e279c9489d0cbc034765fd6ca4ec13828c31fca915c64e3b31e8d02edc3e40
+  nokogiri (1.20.0-arm-linux-musl) sha256=cad69eb9d9004451534323e6178b2d843df0649df2cc87e08a125194671d2f8b
+  nokogiri (1.20.0-arm64-darwin) sha256=754e5efe015fe36479de7199f6d52d9c4a8fe948307bdb132079bdae74c7a56a
+  nokogiri (1.20.0-x86_64-darwin) sha256=c1a2e40200ff7b4537e183afe944ecd175afc4b743cb3e3f1adcb01d7f9f3f79
+  nokogiri (1.20.0-x86_64-linux-gnu) sha256=541725837c5a65f43346eb557b2df7b4dbb5f30957c8b8d762fdcb2c1e513f56
+  nokogiri (1.20.0-x86_64-linux-musl) sha256=f42b6175627c577541b600f120265ab380bc3a71884a1d659caa2bb0918962d9
+  racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
+  reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
+  rexml (3.5.3) sha256=ba00c7031849b0b8a9f5d950da713c806fef2aee7e74e8f44f1320d9b261d510
+  ruby-libvirt (0.8.4) sha256=cf3b3ce63ffd20a9ac4378a06f313a2157e4244ce78637671bf10a91797d1164
+  vagrant-libvirt (0.12.2) sha256=34c8918eb550a36522f67389c290e6349524fbde60b13f39a7014c222c376f04
+  xml-simple (1.1.9) sha256=d21131e519c86f1a5bc2b6d2d57d46e6998e47f18ed249b25cad86433dbd695d
+
 BUNDLED WITH
-   2.3.26
+  4.0.6
