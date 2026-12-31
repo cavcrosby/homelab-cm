@@ -55,7 +55,7 @@ locals {
 }
 
 provider "libvirt" {
-  uri = "qemu+sshcmd://libvirt@${local.network_configs.dell_t630_7m0_homelab_ipv4_addr}/system"
+  uri = "qemu+sshcmd://${local.network_configs.dell_t630_7m0_homelab_ipv4_addr}/system"
 }
 
 resource "random_string" "domains_suffixes" {

@@ -39,7 +39,7 @@ locals {
 }
 
 provider "libvirt" {
-  uri = "qemu+sshcmd://libvirt@${local.network_configs.libvirt_server_ot8_homelab_ipv4_addr}/system?no_verify=1"
+  uri = "qemu+sshcmd://vagrant@${local.network_configs.libvirt_server_ot8_homelab_ipv4_addr}/system?no_verify=1"
 }
 
 resource "random_string" "domains_suffixes" {

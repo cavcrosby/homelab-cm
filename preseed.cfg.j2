@@ -8,8 +8,8 @@ d-i mirror/http/hostname string http.us.debian.org
 d-i mirror/http/directory string /debian
 d-i mirror/http/proxy string
 d-i passwd/root-login boolean false
-d-i passwd/user-fullname string Red Hat Ansible
-d-i passwd/username string ansible
+d-i passwd/user-fullname string Conner Crosby
+d-i passwd/username string cavcrosby
 d-i passwd/user-password-crypted password {{ encrypted_password }}
 d-i clock-setup/utc boolean true
 d-i time/zone string UTC
