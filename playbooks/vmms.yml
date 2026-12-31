@@ -58,41 +58,6 @@
         append: true
       become: true
 
-    - name: Setup the libvirt user
-      block:
-        - name: Create the libvirt group
-          ansible.builtin.group:
-            name: libvirt
-            state: present
-          become: true
-
-        - name: Create the libvirt user
-          ansible.builtin.user:
-            name: libvirt
-            group: libvirt
-            state: present
-            home: /home/libvirt
-            shell: /bin/bash
-          become: true
-
-        - name: Create the libvirt user's .ssh directory
-          ansible.builtin.file:
-            path: /home/libvirt/.ssh
-            owner: libvirt
-            group: libvirt
-            state: directory
-            mode: "700"
-          become: true
-
-        - name: Create the authorized_keys file
-          ansible.builtin.copy:
-            dest: /home/libvirt/.ssh/authorized_keys
-            src: authorized_keys
-            owner: libvirt
-            group: libvirt
-            mode: "600"
-          become: true
-
     - name: Install libvirt-python dependencies (debian-like)
       ansible.builtin.apt:
         name:

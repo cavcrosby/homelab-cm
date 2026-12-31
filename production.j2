@@ -11,7 +11,7 @@ all:
           hosts:
             hp-compaq-6200-2ua:
               ansible_host: {{ hp_compaq_6200_2ua_homelab_ipv4_addr }}
-              ansible_user: ansible
+              ansible_user: cavcrosby
               dnsmasq_dhcp_config_file_template: prod-dnsmasq-dhcp.conf.j2
               dnsmasq_dns_config_file_template: prod-dnsmasq-dns.conf.j2
               wireguard_network_interface_name: {{ hp_compaq_6200_2ua_wireguard_network_interface_name }}
@@ -95,7 +95,7 @@ all:
           hosts:
             dell-t630-7m0:
               ansible_host: {{ dell_t630_7m0_homelab_ipv4_addr }}
-              ansible_user: ansible
+              ansible_user: cavcrosby
               homelab_network_bridge_interface_name: {{ dell_t630_7m0_homelab_network_bridge_interface_name }}
               lvm_disks_config:
                 vgs:
