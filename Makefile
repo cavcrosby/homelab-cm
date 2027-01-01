@@ -71,7 +71,6 @@ BASH = bash
 VIRSH = virsh
 VAGRANT = vagrant
 BUNDLE = bundle
-GEM = gem
 PKILL = pkill
 YQ = yq
 BW = bw
@@ -94,7 +93,6 @@ executables := \
 	${PKILL}\
 	${YQ}\
 	${BUNDLE}\
-	${GEM}\
 	${BASH}\
 	${PYTHON}\
 	${NPM}\
