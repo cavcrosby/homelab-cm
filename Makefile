@@ -93,10 +93,6 @@ executables := \
 	${VAGRANT}\
 	${PKILL}\
 	${YQ}\
-	${ANSIBLE_PLAYBOOK}\
-	${ANSIBLE_GALAXY}\
-	${ANSIBLE_LINT}\
-	${ANSIBLE_VAULT}\
 	${BUNDLE}\
 	${GEM}\
 	${BASH}\
